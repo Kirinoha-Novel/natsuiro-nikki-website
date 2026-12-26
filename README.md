@@ -14,7 +14,6 @@
 
 Visual Studio Codeを使用している場合は、以下の拡張機能をインストールしてください。
 
-- ecmel.vscode-html-css
 - astro-build.astro-vscode
 - esbenp.prettier-vscode
 - dbaeumer.vscode-eslint
@@ -51,6 +50,26 @@ npm run build
 npm run preview
 ```
 
+## フォーマット・リント・型チェック
+
+```sh
+# format
+npm run fmt
+# lint
+npm run lint
+# lint (自動修正)
+npm run lint:fix
+# type check (astro check)
+npm run test
+```
+
+## デプロイ
+
+Cloudflare Workersにデプロイしています。GitHub Actionsにより、以下が自動で実行されます。
+
+- `main`ブランチへのpush: 本番環境へのデプロイ
+- `main`ブランチへのPull Request: プレビュー環境へのデプロイ（プレビューURLがPull Requestにコメントされます）
+
 ## `News`の更新
 
 `src/news.ts`を編集してください。
@@ -60,10 +79,12 @@ npm run preview
 ```ts
   {
     url: 'News内容に関連したURLをここに記述してください。（リンク先がない場合は省略できます）',
-    date: '日付を YYYY年MM月DD日の形式で記述してください。',
+    date: '日付を 2026年8月30日 のような形式で記述してください。',
     title: 'Newsのタイトルをここに記述してください。',
   },
 ```
+
+`date`の形式が異なる場合は、ビルドエラーになります。
 
 Newsは、`infoArray`配列の最上部が最新のNewsとして表示されます。
 
