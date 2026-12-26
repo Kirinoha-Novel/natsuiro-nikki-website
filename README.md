@@ -2,10 +2,10 @@
 
 [![deploy](https://github.com/Kirinoha-Novel/natsuiro-nikki-website/actions/workflows/deploy.yaml/badge.svg?branch=main)](https://github.com/Kirinoha-Novel/natsuiro-nikki-website/actions/workflows/deploy.yaml)
 [![test](https://github.com/Kirinoha-Novel/natsuiro-nikki-website/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/Kirinoha-Novel/natsuiro-nikki-website/actions/workflows/test.yaml)
-
 [![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
+[![npm](https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white)](https://www.npmjs.com/)
 [![Nix](https://img.shields.io/badge/Nix-5277C3?logo=nixos&logoColor=white)](https://nixos.org/)
 [![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org/)
 [![Prettier](https://img.shields.io/badge/Prettier-F7B93E?logo=prettier&logoColor=black)](https://prettier.io/)
@@ -73,12 +73,21 @@ npm run lint:fix
 npm run test
 ```
 
+ビルドしたサイトが正しく動くかは、以下で確認できます。ブラウザの操作に`agent-browser`を使うため、`nix develop`の中で実行してください。
+
+```sh
+npm run build
+npm run test:smoke
+```
+
 ## デプロイ
 
 Cloudflare Workersにデプロイしています。GitHub Actionsにより、以下が自動で実行されます。
 
 - `main`ブランチへのpush: 本番環境へのデプロイ
 - `main`ブランチへのPull Request: プレビュー環境へのデプロイ（プレビューURLがPull Requestにコメントされます）
+
+依存パッケージと`flake.lock`は自動で更新されます。詳細は[`.github/WORKFLOW.md`](./.github/WORKFLOW.md)を参照してください。
 
 ## `News`の更新
 
