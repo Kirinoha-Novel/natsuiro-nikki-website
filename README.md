@@ -21,6 +21,7 @@
 - Node.js 22.23.4 以上（Astro 7 の要件。`nix develop` を使うと揃います）
 - npm
 - git
+- [gitleaks](https://github.com/gitleaks/gitleaks)（コミット時のチェックで使用。`nix develop`を使うと揃います）
 
 Visual Studio Codeを使用している場合は、以下の拡張機能をインストールしてください。
 
@@ -42,7 +43,7 @@ cd natsuiro-nikki-website
 2. 以下のコマンドをレポジトリのルートで実行
 
 ```sh
-npm ci && echo "npx lint-staged" > .husky/pre-commit
+npm ci
 ```
 
 ## 開発サーバーの起動
@@ -78,6 +79,34 @@ npm run test
 ```sh
 npm run build
 npm run test:smoke
+```
+
+## コミット時のチェック（pre-commit）
+
+[lefthook](https://lefthook.dev/)により、コミット時に以下が自動で実行されます。一つでも失敗すると、コミットは中断されます。フックは`npm ci`の実行時に登録されます。設定は[`lefthook.yml`](./lefthook.yml)にあります。
+
+| 名前        | 内容                                                                               |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `build`     | ビルドが通るかの確認                                                               |
+| `fmt`       | コミット対象のファイルをPrettierで整形（整形した結果は自動でコミットに含まれます） |
+| `gitleaks`  | コミット対象にAPIキーなどの秘密情報が含まれていないかの確認                        |
+| `lint`      | ESLint                                                                             |
+| `typecheck` | 型チェック（`astro check`）                                                        |
+
+`npm ci`の直後など、画像のキャッシュがないときの`build`は、数分かかることがあります。2回目以降は数秒で終わります。
+
+コミットせずに実行する場合は、対象のファイルを`git add`してから以下を実行してください。
+
+```sh
+npx lefthook run pre-commit
+```
+
+以前のhuskyの設定が残っている環境では、一度だけ以下を実行して切り替えてください。
+
+```sh
+git config --local --unset core.hooksPath
+rm -rf .husky
+npm ci
 ```
 
 ## デプロイ
@@ -123,7 +152,7 @@ https://r4ai.dev/posts/migrate-eslint-to-v9/
 
 - pre-commit setting
 
-https://r4ai.dev/posts/astro-setup/#lint-staged-husky-%E3%81%AE%E5%B0%8E%E5%85%A5
+https://lefthook.dev/
 
 - dash expression
 

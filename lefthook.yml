@@ -1,0 +1,13 @@
+pre-commit:
+  commands:
+    typecheck:
+      run: npm run test
+    fmt:
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      run: npm run lint
+    build:
+      run: npm run build
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --redact
